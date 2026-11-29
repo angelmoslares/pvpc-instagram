@@ -245,6 +245,16 @@
     "media_id": "18118400828620885",
     "permalink": "https://www.instagram.com/p/DgTlHpuknyJ/",
     "publicado_utc": "2026-11-29T00:49:22+00:00",
-    "fotos": 3
+    "fotos": 3,
+    "reel": {
+      "contenedor": "18085949903449463",
+      "creado_utc": "2026-11-29T00:49:50+00:00",
+      "subido": true,
+      "gancho": "De 0,180 a 0,272 €/kWh: así cambia la luz el domingo.",
+      "media_id": "17995464105113376",
+      "permalink": "https://www.instagram.com/reel/DgTlMlKC_XN/",
+      "publicado_utc": "2026-11-29T00:50:28+00:00",
+      "segundos": 28.0
+    }
   }
 }
