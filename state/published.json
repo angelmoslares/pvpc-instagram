@@ -261,6 +261,16 @@
     "media_id": "18113295020244995",
     "permalink": "https://www.instagram.com/p/DgWPYAZDafD/",
     "publicado_utc": "2026-11-30T01:37:05+00:00",
-    "fotos": 3
+    "fotos": 3,
+    "reel": {
+      "contenedor": "18086237870449463",
+      "creado_utc": "2026-11-30T01:37:45+00:00",
+      "subido": true,
+      "gancho": "¿A qué hora pones la lavadora el lunes? Hay 0,19 € de diferencia.",
+      "media_id": "18181733944452916",
+      "permalink": "https://www.instagram.com/reel/DgWPeF3BjA4/",
+      "publicado_utc": "2026-11-30T01:38:15+00:00",
+      "segundos": 28.0
+    }
   }
 }
