@@ -5,7 +5,7 @@ Jinja2>=3.1
 playwright>=1.48
 Pillow>=10.4
 imageio-ffmpeg>=0.5
-# Reel RPG (pvpc-rpg/): síntesis de la música y los efectos
+# Reel RPG (pvpc-rpg/): sintesis de la musica y los efectos
 numpy>=1.26
 scipy>=1.11
 soundfile>=0.12
