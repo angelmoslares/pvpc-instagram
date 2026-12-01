@@ -1,0 +1,11 @@
+PVPC RPG — reel diario en estilo RPG de píxeles de 16 bits
+
+Imagen, personajes, música y sonido: hechos en código para este vídeo (chiptune original y efectos sintetizados).
+Motor de píxeles (px.js) y fuente de píxeles (font.js): adaptados del motor del estilo "16-bit Pixel RPG" de la
+biblioteca Lemo-Opuscar (https://github.com/lemomo-ai/lemo-opuscar), código bajo licencia MIT,
+Copyright (c) 2026 SecondFirst Pty Ltd, trading as LemoLab. Texto de la licencia: LICENSE-lemo-opuscar-MIT.txt.
+Se añadieron glifos del español, el formato vertical y la paleta del proyecto.
+Héroe: el avatar de la cuenta (assets/personaje) redibujado; electrodomésticos redibujados de assets/objetos.
+Colores: la paleta del proyecto (templates/carrusel.css).
+Datos: precios PVPC del día, data/pvpc_<fecha>.csv (src/fetch_pvpc.py, REE · ESIOS).
+Sin voz, sin muestras de audio, sin fuentes ni imágenes de terceros.

@@ -33,3 +33,15 @@ node_modules/
 
 # Skills locales de Claude Code (de terceros, no se publican)
 .claude/skills/
+
+# Reel RPG: archivos de trabajo y salidas generadas (el MP4 final va a out/<fecha>_reel.mp4)
+out/_rpg/
+pvpc-rpg/_tmp/
+pvpc-rpg/out/
+pvpc-rpg/stills/
+pvpc-rpg/data/
+pvpc-rpg/*.mp4
+pvpc-rpg/*.srt
+pvpc-rpg/content.json
+pvpc-rpg/events.json
+pvpc-rpg/music/score.wav

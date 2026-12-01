@@ -19,6 +19,10 @@ from unittest import mock
 
 from src import publish, state
 
+# Estas pruebas usan el MP4 del reel clásico (HyperFrames); el reel RPG se prueba con
+# python -m src.render_rpg --fecha <día>.
+os.environ.setdefault("REEL_ESTILO", "clasico")
+
 FECHA = date(2026, 11, 10)
 ROOT = Path(__file__).resolve().parents[1]
 MP4 = ROOT / "out" / f"{FECHA.isoformat()}_reel.mp4"

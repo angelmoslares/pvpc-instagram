@@ -6,7 +6,8 @@ en GitHub ANTES de publicar. Con --push, main.py sube data/ y out/, espera a que
 fotos se vean en raw, publica y sube state/. Sin --push no toca git: es lo normal en
 local, y publicar solo funciona si las fotos de ese día ya están subidas.
 
-El reel va después del carrusel y por separado: se genera en local con HyperFrames,
+El reel va después del carrusel y por separado: se genera en local (el RPG de píxeles de
+pvpc-rpg/, o con REEL_ESTILO=clasico el de HyperFrames),
 se sube directamente a Meta (no pasa por el repo) y tiene su propio estado. Si el reel
 falla, el carrusel ya está publicado y el siguiente disparo reintenta solo el reel.
 
@@ -139,10 +140,15 @@ def fase_carrusel(fecha: date, fuente: str, sin_publicar: bool, prueba: bool, fo
 
 
 def fase_reel(fecha: date, sin_publicar: bool, prueba: bool, forzar: bool, push: bool) -> int:
-    """Genera el reel (con comprobación de fidelidad) y lo publica. Nunca toca el carrusel."""
-    from src.render_reel import render_reel  # importa Node/HyperFrames solo si hace falta
-
-    mp4 = render_reel(fecha, comprobar=True)
+    """Genera el reel y lo publica. Nunca toca el carrusel.
+    Por defecto es el reel RPG de píxeles (src/render_rpg.py); REEL_ESTILO=clasico vuelve al de
+    HyperFrames con su comprobación de fidelidad."""
+    if (os.getenv("REEL_ESTILO") or "rpg") == "clasico":
+        from src.render_reel import render_reel  # importa Node/HyperFrames solo si hace falta
+        mp4 = render_reel(fecha, comprobar=True)
+    else:
+        from src.render_rpg import render_rpg
+        mp4 = render_rpg(fecha)
     log.info("Reel OK: %s", mp4.relative_to(ROOT))
     if sin_publicar:
         return SALIDA_OK

@@ -4,6 +4,8 @@
 # El primero que encuentra datos publica; los demás no hacen nada (state/published.json).
 #
 # Secrets necesarios: ESIOS_TOKEN, IG_TOKEN (token de página EAA…), IG_USER_ID (instagram_business_account).
+# El reel es el RPG de píxeles (pvpc-rpg/, src/render_rpg.py). Para volver al de HyperFrames:
+# variable del repositorio REEL_ESTILO=clasico (Settings → Secrets and variables → Actions → Variables).
 # Los disparos programados solo funcionan cuando este archivo está en la rama por defecto.
 
 name: Publicación diaria
@@ -58,7 +60,7 @@ jobs:
       - name: Instalar dependencias
         run: pip install -r requirements.txt
 
-      # Reel: HyperFrames (Node, versiones fijas en package-lock.json) y FFmpeg con ffprobe.
+      # Reel clásico: HyperFrames (Node, versiones fijas en package-lock.json). El RPG solo usa Chromium y FFmpeg.
       - uses: actions/setup-node@v7
         with:
           node-version: "24"
@@ -109,6 +111,7 @@ jobs:
           MODO: ${{ inputs.modo }}
           FECHA: ${{ inputs.fecha }}
           REEL: ${{ inputs.reel }}
+          REEL_ESTILO: ${{ vars.REEL_ESTILO }}
           HYPERFRAMES_NO_TELEMETRY: "1"
           DO_NOT_TRACK: "1"
-        run: bash tools/ejecutar_diario.sh
+        run: bash tools/ejecutar_diario.sh

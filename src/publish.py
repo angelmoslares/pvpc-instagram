@@ -301,10 +301,22 @@ def _horas_desde(iso: str | None) -> float:
         return float("inf")
 
 
+def especificacion_reel() -> tuple[float, int]:
+    """Duración (s) y fotograma de portada (ms) del reel que se genera: el RPG por defecto,
+    el de HyperFrames con REEL_ESTILO=clasico."""
+    if (os.getenv("REEL_ESTILO") or "rpg") == "clasico":
+        from src import reel_guion
+        return reel_guion.DURACION, reel_guion.PORTADA_MS
+    from src import render_rpg
+    return render_rpg.DURACION, render_rpg.PORTADA_MS
+
+
 def publicar_reel(fecha: date, prueba: bool = False, forzar: bool = False) -> str | None:
     """Publica out/<fecha>_reel.mp4. En prueba sube y espera a FINISHED, pero no publica ni toca el estado."""
-    from src import reel_ganchos, reel_guion
+    from src import reel_ganchos
     from src.render_reel import validar_mp4
+
+    duracion, portada_ms = especificacion_reel()
 
     cargar_env()
     previo = state.ya_publicado(fecha, "reel")
@@ -314,8 +326,8 @@ def publicar_reel(fecha: date, prueba: bool = False, forzar: bool = False) -> st
 
     ruta = OUT_DIR / f"{fecha.isoformat()}_reel.mp4"
     if not ruta.exists():
-        raise PublishError(f"No existe out/{ruta.name}. Ejecuta antes: python -m src.render_reel --fecha {fecha}")
-    fallos = validar_mp4(ruta, reel_guion.DURACION)
+        raise PublishError(f"No existe out/{ruta.name}. Ejecuta antes: python -m src.render_rpg --fecha {fecha}")
+    fallos = validar_mp4(ruta, duracion)
     if fallos:
         raise PublishError(f"{ruta.name} no cumple la especificación de Reels: " + "; ".join(fallos))
 
@@ -336,7 +348,7 @@ def publicar_reel(fecha: date, prueba: bool = False, forzar: bool = False) -> st
                 log.info("Ya hay un reel de ese día en la cuenta (%s). Se marca y no se repite.", m.get("permalink"))
                 if guardar:
                     state.marcar_reel(fecha, media_id=m["id"], permalink=m.get("permalink"),
-                                      publicado_utc=state.ahora_utc(), segundos=reel_guion.DURACION, gancho=gancho)
+                                      publicado_utc=state.ahora_utc(), segundos=duracion, gancho=gancho)
                 return m.get("permalink")
 
     # Reutilizar el contenedor de un disparo anterior si el vídeo llegó a subirse y no ha caducado
@@ -352,7 +364,7 @@ def publicar_reel(fecha: date, prueba: bool = False, forzar: bool = False) -> st
             log.info("El contenedor anterior está en %s: se crea uno nuevo", codigo)
 
     if not cid:
-        cid, uri = ig.contenedor_reel(pie, reel_guion.PORTADA_MS)
+        cid, uri = ig.contenedor_reel(pie, portada_ms)
         if guardar:
             state.marcar_reel(fecha, contenedor=cid, creado_utc=state.ahora_utc(), subido=False, gancho=gancho)
         ig.subir_video(uri, ruta)
@@ -370,7 +382,7 @@ def publicar_reel(fecha: date, prueba: bool = False, forzar: bool = False) -> st
     media_id = ig.publicar(cid)
     enlace = ig.permalink(media_id)
     state.marcar_reel(fecha, media_id=media_id, permalink=enlace, publicado_utc=state.ahora_utc(),
-                      segundos=reel_guion.DURACION, gancho=gancho)
+                      segundos=duracion, gancho=gancho)
     log.info("REEL PUBLICADO: %s", enlace or media_id)
     return enlace
 
