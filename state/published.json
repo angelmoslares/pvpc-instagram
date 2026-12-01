@@ -277,6 +277,16 @@
     "media_id": "18112095686627835",
     "permalink": "https://www.instagram.com/p/DgZnZG-DbpQ/",
     "publicado_utc": "2026-12-01T09:04:39+00:00",
-    "fotos": 3
+    "fotos": 3,
+    "reel": {
+      "contenedor": "18086594438449463",
+      "creado_utc": "2026-12-01T09:05:24+00:00",
+      "subido": true,
+      "gancho": "El martes, la lavadora mejor de 4 a 5 h: te sale por 0,16 €.",
+      "media_id": "18031235525920873",
+      "permalink": "https://www.instagram.com/reel/DgZnftLuwR_/",
+      "publicado_utc": "2026-12-01T09:05:55+00:00",
+      "segundos": 28.0
+    }
   }
 }
