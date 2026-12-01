@@ -1,4 +1,5 @@
-# Publica cada tarde el PVPC de D+1 en Instagram: primero el carrusel y después el reel.
+# Publica cada tarde el reel del PVPC de D+1 en Instagram (el carrusel está apagado desde el 1/12/2026;
+# vuelve con la variable de repositorio CARRUSEL=si).
 #
 # Tres disparos en UTC, todos después de las 20:15 de Madrid en invierno y en verano.
 # El primero que encuentra datos publica; los demás no hacen nada (state/published.json).
@@ -18,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "normal publica; prueba hace todo menos publicar; sin-publicar solo genera datos y fotos"
+        description: "normal publica; prueba hace todo menos publicar; sin-publicar solo genera datos y reel"
         type: choice
         options:
           - prueba
@@ -30,7 +31,7 @@ on:
         type: string
         required: false
       reel:
-        description: "si genera y publica también el reel (después del carrusel); no solo hace el carrusel"
+        description: "si genera y publica el reel; no lo omite (solo útil con CARRUSEL=si)"
         type: choice
         options:
           - si
@@ -112,6 +113,7 @@ jobs:
           FECHA: ${{ inputs.fecha }}
           REEL: ${{ inputs.reel }}
           REEL_ESTILO: ${{ vars.REEL_ESTILO }}
+          CARRUSEL: ${{ vars.CARRUSEL }}
           HYPERFRAMES_NO_TELEMETRY: "1"
           DO_NOT_TRACK: "1"
         run: bash tools/ejecutar_diario.sh

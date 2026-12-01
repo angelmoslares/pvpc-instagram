@@ -22,6 +22,8 @@ from src import publish, state
 # Estas pruebas usan el MP4 del reel clásico (HyperFrames); el reel RPG se prueba con
 # python -m src.render_rpg --fecha <día>.
 os.environ.setdefault("REEL_ESTILO", "clasico")
+# Y prueban el flujo con carrusel; el de solo reel (el de ahora) está en SoloReel, al final.
+os.environ.setdefault("CARRUSEL", "si")
 
 FECHA = date(2026, 11, 10)
 ROOT = Path(__file__).resolve().parents[1]
@@ -373,6 +375,57 @@ class FechaObjetivo(Base):
         # 25/10/2026: 01:30 UTC = 02:30 Madrid (ya en invierno) → hoy si no está publicado
         self.assertEqual(main.fecha_objetivo(datetime(2026, 10, 25, 1, 30, tzinfo=timezone.utc)),
                          date(2026, 10, 25))
+
+
+class SoloReel(unittest.TestCase):
+    """Flujo actual (CARRUSEL apagado): datos → reel. No necesita ningún MP4."""
+
+    def setUp(self):
+        import main
+        self.main = main
+        self.tmp = Path(tempfile.mkdtemp())
+        for p in [mock.patch.object(state, "RUTA", self.tmp / "published.json"),
+                  mock.patch.dict(os.environ, {"CARRUSEL": "no"}),
+                  mock.patch.object(main, "sincronizar", lambda: None)]:
+            p.start()
+            self.addCleanup(p.stop)
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+
+    def test_no_genera_ni_publica_el_carrusel(self):
+        m = self.main
+        with mock.patch.object(m, "fase_carrusel") as carr, mock.patch.object(m, "fase_datos", return_value=0) as datos,                 mock.patch.object(m, "fase_reel", return_value=0) as reel:
+            self.assertEqual(m.ejecutar(FECHA, push=True), 0)
+        carr.assert_not_called()
+        datos.assert_called_once_with(FECHA, "auto", False, True)
+        reel.assert_called_once()
+
+    def test_datos_pendientes_no_intenta_el_reel(self):
+        m = self.main
+        with mock.patch.object(m, "fase_datos", return_value=2), mock.patch.object(m, "fase_reel") as reel:
+            self.assertEqual(m.ejecutar(FECHA, push=True), 2)
+        reel.assert_not_called()
+
+    def test_reel_ya_publicado_no_hace_nada(self):
+        m = self.main
+        state.marcar_reel(FECHA, media_id="M1", permalink="r")
+        with mock.patch.object(m, "fase_datos") as datos, mock.patch.object(m, "fase_reel") as reel:
+            self.assertEqual(m.ejecutar(FECHA, push=True), 0)
+        datos.assert_not_called()
+        reel.assert_not_called()
+
+    def test_fase_datos_sube_solo_data(self):
+        m = self.main
+        res = mock.Mock(ok=True, horario=[0] * 24, fuente="esios")
+        with mock.patch.object(m, "obtener_pvpc", return_value=res), mock.patch.object(m, "render") as fotos,                 mock.patch.object(m, "subir") as subir:
+            self.assertEqual(m.fase_datos(FECHA, "auto", False, True), 0)
+        fotos.assert_not_called()
+        subir.assert_called_once_with(["data"], f"Datos del {FECHA}")
+
+    def test_madrugada_solo_mira_el_reel(self):
+        m = self.main
+        madrugada = datetime(2026, 11, 10, 2, 35, tzinfo=timezone.utc)
+        state.marcar_reel(date(2026, 11, 10), media_id="r1")   # sin carrusel: el día está completo
+        self.assertEqual(m.fecha_objetivo(madrugada), date(2026, 11, 11))
 
 
 if __name__ == "__main__":

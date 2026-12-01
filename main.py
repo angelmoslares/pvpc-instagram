@@ -1,5 +1,9 @@
 """
-main.py — Orquesta el día completo: fetch → render → (push) → carrusel → (push) → reel → (push).
+main.py — Orquesta el día: fetch → (push datos) → reel → (push estado).
+
+Desde el 1/12/2026 solo se publica el reel: el carrusel ni se genera ni se publica. Con
+CARRUSEL=si (variable de entorno o de repositorio) vuelve el flujo anterior:
+fetch → fotos → (push) → carrusel → (push) → reel → (push).
 
 Instagram descarga las fotos de raw.githubusercontent.com, así que tienen que estar
 en GitHub ANTES de publicar. Con --push, main.py sube data/ y out/, espera a que las
@@ -115,6 +119,23 @@ def esperar_fotos(fecha: date) -> None:
             time.sleep(ESPERA_RAW_PASO_S)
 
 
+def carrusel_activo() -> bool:
+    """El carrusel está apagado salvo que CARRUSEL=si."""
+    return (os.getenv("CARRUSEL") or "no").strip().lower() in ("si", "sí", "1", "true")
+
+
+def fase_datos(fecha: date, fuente: str, sin_publicar: bool, push: bool) -> int:
+    """Solo reel: descarga los precios del día y sube data/ (sin fotos ni carrusel)."""
+    res = obtener_pvpc(fecha, fuente)
+    if not res.ok:
+        log.info("PENDIENTE %s: %s", fecha, res.motivo)
+        return SALIDA_PENDIENTE
+    log.info("Datos OK: %s, %d horas, fuente %s", fecha, len(res.horario), res.fuente)
+    if push and not sin_publicar:
+        subir(["data"], f"Datos del {fecha}")
+    return SALIDA_OK
+
+
 def fase_carrusel(fecha: date, fuente: str, sin_publicar: bool, prueba: bool, forzar: bool, push: bool) -> int:
     res = obtener_pvpc(fecha, fuente)
     if not res.ok:
@@ -172,7 +193,7 @@ def fecha_objetivo(ahora: datetime | None = None, con_reel: bool = True) -> date
     ahora = (ahora or datetime.now(timezone.utc)).astimezone(TZ)
     hoy = ahora.date()
     if ahora.hour < HORA_LIMITE_RESCATE:
-        falta_carrusel = not state.ya_publicado(hoy)
+        falta_carrusel = carrusel_activo() and not state.ya_publicado(hoy)
         falta_reel = con_reel and not state.ya_publicado(hoy, "reel")
         if falta_carrusel or falta_reel:
             log.info("Disparo de madrugada (%s Madrid) y el %s no está completo: se publica hoy.",
@@ -185,6 +206,17 @@ def ejecutar(fecha: date, fuente: str = "auto", sin_publicar: bool = False, prue
              forzar: bool = False, push: bool = False, con_reel: bool = True) -> int:
     if push:
         sincronizar()  # el estado tiene que ser el de GitHub, no el del commit con el que arrancó el job
+    if not carrusel_activo():
+        if not con_reel:
+            log.info("Carrusel apagado y --sin-reel: no hay nada que hacer.")
+            return SALIDA_OK
+        if state.ya_publicado(fecha, "reel") and not forzar:
+            log.info("El reel del %s ya está publicado. No se repite.", fecha)
+            return SALIDA_OK
+        codigo = fase_datos(fecha, fuente, sin_publicar, push)
+        if codigo != SALIDA_OK:
+            return codigo
+        return fase_reel(fecha, sin_publicar, prueba, forzar, push)
     hecho_carrusel = bool(state.ya_publicado(fecha)) and not forzar
     hecho_reel = (not con_reel) or (bool(state.ya_publicado(fecha, "reel")) and not forzar)
 
@@ -214,11 +246,11 @@ def _main() -> int:
     ap = argparse.ArgumentParser(description="Genera y publica el PVPC de un día (carrusel y reel).")
     ap.add_argument("--fecha", type=date.fromisoformat, help="YYYY-MM-DD (por defecto D+1 Madrid; de madrugada, hoy si quedó sin publicar)")
     ap.add_argument("--fuente", choices=["auto", "esios", "redata"], default="auto")
-    ap.add_argument("--sin-publicar", action="store_true", help="Solo datos, fotos y reel")
+    ap.add_argument("--sin-publicar", action="store_true", help="Solo datos y reel (y fotos si CARRUSEL=si)")
     ap.add_argument("--prueba", action="store_true", help="Hace todo menos publicar")
     ap.add_argument("--forzar", action="store_true", help="Repite aunque el día figure como publicado")
     ap.add_argument("--push", action="store_true", help="Sube a GitHub datos, fotos y estado")
-    ap.add_argument("--sin-reel", action="store_true", help="Solo el carrusel")
+    ap.add_argument("--sin-reel", action="store_true", help="Sin reel (solo tiene efecto con CARRUSEL=si)")
     a = ap.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
