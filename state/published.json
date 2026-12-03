@@ -300,5 +300,17 @@
       "publicado_utc": "2026-12-01T22:03:31+00:00",
       "segundos": 59.4
     }
+  },
+  "2026-12-03": {
+    "reel": {
+      "contenedor": "18087184388449463",
+      "creado_utc": "2026-12-03T12:06:47+00:00",
+      "subido": true,
+      "gancho": "La luz más barata del jueves: de 4 a 5 h.",
+      "media_id": "18481724275140884",
+      "permalink": "https://www.instagram.com/reel/DgfF13yAOlQ/",
+      "publicado_utc": "2026-12-03T12:07:24+00:00",
+      "segundos": 59.4
+    }
   }
 }
