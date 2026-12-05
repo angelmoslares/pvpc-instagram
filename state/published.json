@@ -324,5 +324,13 @@
       "publicado_utc": "2026-12-03T20:19:03+00:00",
       "segundos": 59.4
     }
+  },
+  "2026-12-05": {
+    "reel": {
+      "contenedor": "18087692726449463",
+      "creado_utc": "2026-12-05T02:03:10+00:00",
+      "subido": false,
+      "gancho": "Tu lavavajillas: 0,17 € o 0,26 €. Tú eliges la hora."
+    }
   }
 }
