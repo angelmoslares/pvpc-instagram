@@ -332,5 +332,17 @@
       "subido": false,
       "gancho": "Tu lavavajillas: 0,17 € o 0,26 €. Tú eliges la hora."
     }
+  },
+  "2026-12-06": {
+    "reel": {
+      "contenedor": "18087967655449463",
+      "creado_utc": "2026-12-06T01:11:14+00:00",
+      "subido": true,
+      "gancho": "Tu lavavajillas: 0,16 € o 0,26 €. Tú eliges la hora.",
+      "media_id": "18123334921771147",
+      "permalink": "https://www.instagram.com/reel/DglpNBvuNLq/",
+      "publicado_utc": "2026-12-06T01:11:45+00:00",
+      "segundos": 59.4
+    }
   }
 }
