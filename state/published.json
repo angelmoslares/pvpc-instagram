@@ -364,5 +364,13 @@
       "subido": false,
       "gancho": "¿A qué hora pones la lavadora el martes? Hay 0,08 € de diferencia."
     }
+  },
+  "2026-12-09": {
+    "reel": {
+      "contenedor": "18088794842449463",
+      "creado_utc": "2026-12-08T21:07:25+00:00",
+      "subido": false,
+      "gancho": "El miércoles, la lavadora mejor de 4 a 5 h: te sale por 0,15 €."
+    }
   }
 }
