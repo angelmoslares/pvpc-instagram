@@ -379,10 +379,14 @@
   },
   "2026-12-10": {
     "reel": {
-      "contenedor": "18089217242449463",
-      "creado_utc": "2026-12-10T08:34:38+00:00",
-      "subido": false,
-      "gancho": "No pongas la lavadora de 18 a 19 h: pagas un 94 % más."
+      "contenedor": "18089220683449463",
+      "creado_utc": "2026-12-10T08:50:07+00:00",
+      "subido": true,
+      "gancho": "No pongas la lavadora de 18 a 19 h: pagas un 94 % más.",
+      "media_id": "18135868526492239",
+      "permalink": "https://www.instagram.com/reel/Dgww5pfR0JR/",
+      "publicado_utc": "2026-12-10T08:50:46+00:00",
+      "segundos": 59.4
     }
   }
 }
