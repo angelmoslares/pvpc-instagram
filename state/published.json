@@ -388,5 +388,17 @@
       "publicado_utc": "2026-12-10T08:50:46+00:00",
       "segundos": 59.4
     }
+  },
+  "2026-12-11": {
+    "reel": {
+      "contenedor": "18089548190449463",
+      "creado_utc": "2026-12-11T09:51:47+00:00",
+      "subido": true,
+      "gancho": "La luz más barata del viernes: de 14 a 15 h.",
+      "media_id": "18122815469087414",
+      "permalink": "https://www.instagram.com/reel/DgzcwArNpbV/",
+      "publicado_utc": "2026-12-11T09:52:16+00:00",
+      "segundos": 59.4
+    }
   }
 }
