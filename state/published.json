@@ -400,5 +400,13 @@
       "publicado_utc": "2026-12-11T09:52:16+00:00",
       "segundos": 59.4
     }
+  },
+  "2026-12-12": {
+    "reel": {
+      "contenedor": "18089877527449463",
+      "creado_utc": "2026-12-12T10:17:45+00:00",
+      "subido": false,
+      "gancho": "¿Lavadora por 0,14 € o por 0,24 €? Depende de la hora."
+    }
   }
 }
