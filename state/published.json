@@ -408,5 +408,17 @@
       "subido": false,
       "gancho": "¿Lavadora por 0,14 € o por 0,24 €? Depende de la hora."
     }
+  },
+  "2026-12-13": {
+    "reel": {
+      "contenedor": "18090163475449463",
+      "creado_utc": "2026-12-13T08:09:24+00:00",
+      "subido": true,
+      "gancho": "El domingo la luz se dispara de 19 a 20 h. Evítalo.",
+      "media_id": "18446407717177529",
+      "permalink": "https://www.instagram.com/reel/Dg4an-oPl7O/",
+      "publicado_utc": "2026-12-13T08:09:56+00:00",
+      "segundos": 59.4
+    }
   }
 }
