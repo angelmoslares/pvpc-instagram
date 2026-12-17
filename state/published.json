@@ -459,10 +459,14 @@
   },
   "2026-12-18": {
     "reel": {
-      "contenedor": "18091481921449463",
-      "creado_utc": "2026-12-17T23:34:49+00:00",
-      "subido": false,
-      "gancho": "No pongas la lavadora de 20 a 21 h: pagas más del doble."
+      "contenedor": "18091483634449463",
+      "creado_utc": "2026-12-17T23:48:29+00:00",
+      "subido": true,
+      "gancho": "No pongas la lavadora de 20 a 21 h: pagas más del doble.",
+      "media_id": "18086926877739184",
+      "permalink": "https://www.instagram.com/reel/DhEZRgfpoCO/",
+      "publicado_utc": "2026-12-17T23:49:14+00:00",
+      "segundos": 59.4
     }
   }
 }
