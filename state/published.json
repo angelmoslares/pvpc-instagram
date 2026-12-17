@@ -444,5 +444,17 @@
       "publicado_utc": "2026-12-16T09:00:35+00:00",
       "segundos": 59.4
     }
+  },
+  "2026-12-17": {
+    "reel": {
+      "contenedor": "18091260371449463",
+      "creado_utc": "2026-12-17T01:01:38+00:00",
+      "subido": true,
+      "gancho": "El jueves, la lavadora mejor de 5 a 6 h: te sale por 0,16 €.",
+      "media_id": "17918591007567473",
+      "permalink": "https://www.instagram.com/reel/DhB82h-SzCb/",
+      "publicado_utc": "2026-12-17T01:02:11+00:00",
+      "segundos": 59.4
+    }
   }
 }
