@@ -468,5 +468,17 @@
       "publicado_utc": "2026-12-17T23:49:14+00:00",
       "segundos": 59.4
     }
+  },
+  "2026-12-19": {
+    "reel": {
+      "contenedor": "18091719758449463",
+      "creado_utc": "2026-12-18T23:02:40+00:00",
+      "subido": true,
+      "gancho": "La luz más barata del sábado: de 14 a 15 h.",
+      "media_id": "18107866109549793",
+      "permalink": "https://www.instagram.com/reel/DhG40zWAXFi/",
+      "publicado_utc": "2026-12-18T23:03:09+00:00",
+      "segundos": 59.4
+    }
   }
 }
