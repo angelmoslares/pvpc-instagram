@@ -531,10 +531,14 @@
   },
   "2026-12-24": {
     "reel": {
-      "contenedor": "18092900408449463",
-      "creado_utc": "2026-12-23T23:52:05+00:00",
-      "subido": false,
-      "gancho": "¿A qué hora pones la lavadora el jueves? Hay 0,21 € de diferencia."
+      "contenedor": "18092903192449463",
+      "creado_utc": "2026-12-24T00:13:15+00:00",
+      "subido": true,
+      "gancho": "¿A qué hora pones la lavadora el jueves? Hay 0,21 € de diferencia.",
+      "media_id": "18122237761815611",
+      "permalink": "https://www.instagram.com/reel/DhT44NAAomf/",
+      "publicado_utc": "2026-12-24T00:13:46+00:00",
+      "segundos": 59.4
     }
   }
 }
