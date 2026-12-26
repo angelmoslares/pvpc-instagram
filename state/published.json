@@ -563,10 +563,14 @@
   },
   "2026-12-27": {
     "reel": {
-      "contenedor": "18093621551449463",
-      "creado_utc": "2026-12-26T22:59:56+00:00",
-      "subido": false,
-      "gancho": "La luz más barata del domingo: de 12 a 13 h."
+      "contenedor": "18093627116449463",
+      "creado_utc": "2026-12-26T23:37:14+00:00",
+      "subido": true,
+      "gancho": "La luz más barata del domingo: de 12 a 13 h.",
+      "media_id": "17948968098406361",
+      "permalink": "https://www.instagram.com/reel/DhbjI8Cu6RF/",
+      "publicado_utc": "2026-12-26T23:37:45+00:00",
+      "segundos": 59.4
     }
   }
 }
