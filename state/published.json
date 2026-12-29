@@ -587,10 +587,14 @@
   },
   "2026-12-29": {
     "reel": {
-      "contenedor": "18094075046449463",
-      "creado_utc": "2026-12-29T02:36:40+00:00",
-      "subido": false,
-      "gancho": "El martes la luz se dispara de 20 a 21 h. Evítalo."
+      "contenedor": "18094078067449463",
+      "creado_utc": "2026-12-29T02:56:36+00:00",
+      "subido": true,
+      "gancho": "El martes la luz se dispara de 20 a 21 h. Evítalo.",
+      "media_id": "18177200746463134",
+      "permalink": "https://www.instagram.com/reel/DhhDi5LhbSx/",
+      "publicado_utc": "2026-12-29T02:57:08+00:00",
+      "segundos": 59.4
     }
   }
 }
