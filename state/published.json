@@ -608,5 +608,13 @@
       "publicado_utc": "2026-12-30T00:58:40+00:00",
       "segundos": 59.4
     }
+  },
+  "2026-12-31": {
+    "reel": {
+      "contenedor": "18094474028449463",
+      "creado_utc": "2026-12-31T00:49:46+00:00",
+      "subido": false,
+      "gancho": "De 0,074 a 0,265 €/kWh: así cambia la luz el jueves."
+    }
   }
 }
